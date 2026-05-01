@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Assistant - Your Voting Guide</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🗳️ Election Assistant</div>
+        <div class="nav-links">
+            <a href="/voter/dashboard">Voter Info</a>
+            <a href="/chatbot/">Ask AI</a>
+            <a href="/transparency/queue">Live Queue</a>
+            <a href="/transparency/">Results</a>
+        </div>
+    </nav>
+    <header class="hero">
+        <h1>Your Vote, Your Voice</h1>
+        <p>Find your booth, check eligibility, and get real-time queue updates</p>
+        <div class="hero-actions">
+            <a href="/voter/verify" class="btn btn-primary">Check My Registration</a>
+            <a href="/chatbot/" class="btn btn-secondary">Ask a Question</a>
+        </div>
+    </header>
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>Verify Eligibility</h3>
+            <p>Check if you're eligible and registered to vote.</p>
+            <a href="/voter/eligibility">Check Now →</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Find Your Booth</h3>
+            <p>Locate your polling booth with directions.</p>
+            <a href="/voter/dashboard">Find Booth →</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⏱️</div>
+            <h3>Live Queue Status</h3>
+            <p>See real-time wait times before you go.</p>
+            <a href="/transparency/queue">View Queues →</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Chatbot</h3>
+            <p>Get instant answers to your election questions.</p>
+            <a href="/chatbot/">Chat Now →</a>
+        </div>
+    </section>
+    {% if schedule %}
+    <section class="schedule-banner">
+        <h2>{{ schedule.election_name }}</h2>
+        <div class="phase-grid">
+        {% for phase in schedule.phases %}
+            <div class="phase-card">
+                <span class="phase-label">Phase {{ phase.phase }}</span>
+                <span class="phase-date">{{ phase.date }}</span>
+                <span class="phase-hours">{{ phase.voting_hours.start }} – {{ phase.voting_hours.end }}</span>
+            </div>
+        {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    <footer>
+        <p>Election Assistant &copy; 2025 | Powered by AI | Data from ECI</p>
+    </footer>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "V001",
+    "name": "Rahul Kumar",
+    "epic": "ABC1234567",
+    "dob": "1990-05-15",
+    "constituency": "Ward 12 - Bhubaneswar North",
+    "polling_booth_id": "PB001",
+    "phone": "9876543210",
+    "email": "rahul@example.com",
+    "has_voted": false,
+    "registered": true
+  },
+  {
+    "id": "V002",
+    "name": "Priya Sharma",
+    "epic": "XYZ9876543",
+    "dob": "1985-11-22",
+    "constituency": "Ward 12 - Bhubaneswar North",
+    "polling_booth_id": "PB002",
+    "phone": "9123456789",
+    "email": "priya@example.com",
+    "has_voted": false,
+    "registered": true
+  },
+  {
+    "id": "V003",
+    "name": "Amit Patel",
+    "epic": "DEF4567890",
+    "dob": "2000-03-08",
+    "constituency": "Ward 14 - Bhubaneswar South",
+    "polling_booth_id": "PB003",
+    "phone": "9988776655",
+    "email": "amit@example.com",
+    "has_voted": true,
+    "registered": true
+  }
+]

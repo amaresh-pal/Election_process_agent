@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Election Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🗳️ Election Assistant</a>
+        <span class="nav-badge">Admin Panel</span>
+    </nav>
+    {% if not session or not session.get('admin') %}
+    <div class="page-container">
+        <h1>🔐 Admin Login</h1>
+        {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+        <form method="POST" action="/admin/login" class="verify-form">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+    </div>
+    {% else %}
+    <div class="dashboard-container">
+        <main class="dashboard-main">
+            <h1>Admin Dashboard</h1>
+            <div class="stats-row">
+                <div class="stat-card"><span class="stat-big">{{ total or 0 }}</span><span>Total Voters</span></div>
+                <div class="stat-card"><span class="stat-big">{{ voted or 0 }}</span><span>Voted</span></div>
+                <div class="stat-card"><span class="stat-big">{{ (total or 0) - (voted or 0) }}</span><span>Pending</span></div>
+                <div class="stat-card"><span class="stat-big">{{ ((voted or 0) / (total or 1) * 100) | round(1) }}%</span><span>Turnout</span></div>
+            </div>
+            {% if queues %}
+            <h2>Live Queue Status</h2>
+            <table class="data-table">
+                <thead><tr><th>Booth</th><th>Queue</th><th>Wait (min)</th><th>Level</th></tr></thead>
+                <tbody>
+                {% for q in queues %}
+                <tr>
+                    <td>{{ q.booth_name }}</td>
+                    <td>{{ q.current_queue }}</td>
+                    <td>{{ q.estimated_wait_minutes }}</td>
+                    <td><span class="badge badge-{{ q.queue_level }}">{{ q.queue_level }}</span></td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </main>
+    </div>
+    {% endif %}
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

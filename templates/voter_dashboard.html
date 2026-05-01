@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Dashboard - Election Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🗳️ Election Assistant</a>
+        <div class="nav-links">
+            <a href="/voter/verify">Verify</a>
+            <a href="/chatbot/">Chatbot</a>
+            <a href="/transparency/queue">Queues</a>
+        </div>
+    </nav>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/voter/verify">🪪 Verify EPIC</a></li>
+                <li><a href="/voter/eligibility">✅ Check Eligibility</a></li>
+                <li><a href="/transparency/queue">⏱️ Queue Status</a></li>
+                <li><a href="/chatbot/">🤖 Ask Assistant</a></li>
+                <li><a href="/transparency/results">📊 View Results</a></li>
+            </ul>
+        </aside>
+        <main class="dashboard-main">
+            <h1>Voter Dashboard</h1>
+            <div class="search-card">
+                <h2>Find Voter Information</h2>
+                <div class="search-row">
+                    <input type="text" id="epicInput" placeholder="Enter EPIC Number (e.g. ABC1234567)" maxlength="10">
+                    <button onclick="lookupVoter()" class="btn btn-primary">Search</button>
+                </div>
+                <div id="voterResult" class="result-area"></div>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📅 Election Dates</h3>
+                    <p>Phase 1: November 10, 2025</p>
+                    <p>Phase 2: November 17, 2025</p>
+                    <p>Results: November 22, 2025</p>
+                </div>
+                <div class="info-card">
+                    <h3>📋 What to Bring</h3>
+                    <p>✓ EPIC (Voter ID Card)</p>
+                    <p>✓ OR Aadhaar / Passport / PAN Card</p>
+                    <p>✓ Voter slip (recommended)</p>
+                </div>
+                <div class="info-card">
+                    <h3>🕐 Voting Hours</h3>
+                    <p>7:00 AM – 6:00 PM</p>
+                    <p>Arrive early to avoid queues</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/validation.js"></script>
+    <script>
+    async function lookupVoter() {
+        const epic = document.getElementById('epicInput').value.trim();
+        if (!epic) return;
+        const res = await fetch('/voter/api/check', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({epic})
+        });
+        const data = await res.json();
+        const el = document.getElementById('voterResult');
+        if (data.status === 'success') {
+            const v = data.voter;
+            el.innerHTML = `<div class="voter-card">
+                <h3>👤 ${v.name}</h3>
+                <p><b>EPIC:</b> ${v.epic}</p>
+                <p><b>Constituency:</b> ${v.constituency}</p>
+                <p><b>Booth:</b> ${v.polling_booth_id}</p>
+                <p class="${data.eligibility.eligible ? 'text-green' : 'text-red'}">
+                    ${data.eligibility.eligible ? '✅ Eligible to vote' : '❌ ' + data.eligibility.reasons.join(', ')}
+                </p>
+            </div>`;
+        } else {
+            el.innerHTML = `<p class="text-red">❌ ${data.message || 'Voter not found'}</p>`;
+        }
+    }
+    </script>
+</body>
+</html>

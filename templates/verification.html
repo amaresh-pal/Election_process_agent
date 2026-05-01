@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Verification - Election Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🗳️ Election Assistant</a>
+        <div class="nav-links"><a href="/voter/dashboard">Dashboard</a></div>
+    </nav>
+    <div class="page-container">
+        <h1>🪪 Voter Verification</h1>
+        <form method="POST" action="/voter/verify" class="verify-form">
+            <label>Enter your EPIC (Voter ID) Number</label>
+            <input type="text" name="epic" placeholder="e.g. ABC1234567" maxlength="10" required>
+            <button type="submit" class="btn btn-primary">Verify →</button>
+        </form>
+        {% if error %}
+            <div class="alert alert-error">❌ {{ error }}</div>
+        {% endif %}
+        {% if voter %}
+        <div class="voter-result-card">
+            <h2>Voter Details</h2>
+            <table class="info-table">
+                <tr><td><b>Name</b></td><td>{{ voter.name }}</td></tr>
+                <tr><td><b>EPIC</b></td><td>{{ voter.epic }}</td></tr>
+                <tr><td><b>Constituency</b></td><td>{{ voter.constituency }}</td></tr>
+                <tr><td><b>Polling Booth</b></td><td>{{ voter.polling_booth_id }}</td></tr>
+            </table>
+            {% if eligibility %}
+            <div class="eligibility-box {% if eligibility.eligible %}eligible{% else %}ineligible{% endif %}">
+                {% if eligibility.eligible %}
+                    ✅ <strong>Eligible to Vote</strong> — Age: {{ eligibility.age }} years
+                {% else %}
+                    ❌ <strong>Not Eligible</strong>
+                    <ul>{% for r in eligibility.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+            {% endif %}
+            {% if queue %}
+            <div class="queue-info">
+                <h3>Your Polling Booth Queue</h3>
+                <p>Current queue: <strong>{{ queue.current_queue }} people</strong></p>
+                <p>Estimated wait: <strong>~{{ queue.estimated_wait_minutes }} minutes</strong></p>
+                <p>{{ queue.best_time }}</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    <script src="/static/js/validation.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Election Assistant - Chatbot</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/chatbot.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🗳️ Election Assistant</a>
+        <div class="nav-links">
+            <a href="/voter/dashboard">Voter Info</a>
+            <a href="/transparency/queue">Live Queue</a>
+        </div>
+    </nav>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="bot-avatar">🤖</div>
+            <div>
+                <h2>Election AI Assistant</h2>
+                <p>Ask me anything about voting, registration, or polling booths</p>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-bubble">
+                    👋 Hello! I'm your Election Assistant. Ask me about voter registration, eligibility, polling booth locations, election dates, or anything else about voting!
+                </div>
+            </div>
+        </div>
+        <div class="suggested-questions">
+            <button onclick="sendSuggestion(this)" class="suggestion-btn">What documents do I need?</button>
+            <button onclick="sendSuggestion(this)" class="suggestion-btn">How do I find my booth?</button>
+            <button onclick="sendSuggestion(this)" class="suggestion-btn">What are the voting hours?</button>
+            <button onclick="sendSuggestion(this)" class="suggestion-btn">Am I eligible to vote?</button>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="userInput" placeholder="Type your question here..." onkeypress="handleKey(event)">
+            <button onclick="sendMessage()" class="send-btn">Send ➤</button>
+        </div>
+    </div>
+    <script src="/static/js/chatbot.js"></script>
+</body>
+</html>

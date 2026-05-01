@@ -1,0 +1,49 @@
+[
+  {
+    "id": "PB001",
+    "name": "Government High School, Saheed Nagar",
+    "address": "Plot 12, Saheed Nagar, Bhubaneswar - 751007",
+    "constituency": "Ward 12 - Bhubaneswar North",
+    "lat": 20.2961,
+    "lng": 85.8245,
+    "capacity": 1200,
+    "current_queue": 45,
+    "estimated_wait_minutes": 20,
+    "facilities": [
+      "wheelchair_access",
+      "drinking_water",
+      "shade"
+    ]
+  },
+  {
+    "id": "PB002",
+    "name": "Community Hall, Nayapalli",
+    "address": "IRC Village, Nayapalli, Bhubaneswar - 751012",
+    "constituency": "Ward 12 - Bhubaneswar North",
+    "lat": 20.2894,
+    "lng": 85.8089,
+    "capacity": 900,
+    "current_queue": 22,
+    "estimated_wait_minutes": 10,
+    "facilities": [
+      "drinking_water",
+      "shade",
+      "first_aid"
+    ]
+  },
+  {
+    "id": "PB003",
+    "name": "Primary School, Patia",
+    "address": "Chandrasekharpur, Patia, Bhubaneswar - 751031",
+    "constituency": "Ward 14 - Bhubaneswar South",
+    "lat": 20.3534,
+    "lng": 85.8192,
+    "capacity": 800,
+    "current_queue": 67,
+    "estimated_wait_minutes": 35,
+    "facilities": [
+      "wheelchair_access",
+      "drinking_water"
+    ]
+  }
+]

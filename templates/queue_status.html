@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Queue Status - Election Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🗳️ Election Assistant</a>
+        <div class="nav-links">
+            <a href="/voter/dashboard">Voter Info</a>
+            <a href="/chatbot/">Ask AI</a>
+        </div>
+    </nav>
+    <div class="page-container">
+        <h1>⏱️ Live Queue Status</h1>
+        <p class="subtitle">Updated every 5 minutes. Plan your visit accordingly.</p>
+        <div class="legend">
+            <span class="badge badge-green">🟢 Low Wait</span>
+            <span class="badge badge-orange">🟠 Moderate Wait</span>
+            <span class="badge badge-red">🔴 High Wait</span>
+        </div>
+        <div class="queue-grid" id="queueGrid">
+        {% if queues %}
+            {% for q in queues %}
+            <div class="queue-card queue-{{ q.queue_level }}">
+                <div class="queue-header">
+                    <h3>{{ q.booth_name }}</h3>
+                    <span class="queue-badge">{{ q.queue_level.upper() }}</span>
+                </div>
+                <div class="queue-stats">
+                    <div class="stat">
+                        <span class="stat-val">{{ q.current_queue }}</span>
+                        <span class="stat-label">People in Queue</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-val">~{{ q.estimated_wait_minutes }}m</span>
+                        <span class="stat-label">Wait Time</span>
+                    </div>
+                </div>
+                <p class="best-time">💡 {{ q.best_time }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Queue data unavailable. Please refresh.</p>
+        {% endif %}
+        </div>
+        <button onclick="refreshQueues()" class="btn btn-secondary">🔄 Refresh</button>
+    </div>
+    <script src="/static/js/queue.js"></script>
+</body>
+</html>

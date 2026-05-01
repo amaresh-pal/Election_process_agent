@@ -1,0 +1,42 @@
+{
+  "election_name": "Odisha State Assembly Election 2025",
+  "phases": [
+    {
+      "phase": 1,
+      "date": "2026-11-10",
+      "constituencies": [
+        "Ward 1",
+        "Ward 2",
+        "Ward 3",
+        "Ward 4"
+      ],
+      "voting_hours": {
+        "start": "07:00",
+        "end": "18:00"
+      },
+      "result_date": "2026-11-15"
+    },
+    {
+      "phase": 2,
+      "date": "2026-11-17",
+      "constituencies": [
+        "Ward 12",
+        "Ward 13",
+        "Ward 14",
+        "Ward 15"
+      ],
+      "voting_hours": {
+        "start": "07:00",
+        "end": "18:00"
+      },
+      "result_date": "2026-11-22"
+    }
+  ],
+  "important_dates": {
+    "voter_registration_deadline": "2026-10-01",
+    "nomination_last_date": "2026-10-10",
+    "voting_phase_1": "2026-11-10",
+    "voting_phase_2": "2026-11-17",
+    "results": "2026-11-22"
+  }
+}

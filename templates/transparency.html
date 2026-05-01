@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Transparency - Election Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🗳️ Election Assistant</a>
+        <div class="nav-links">
+            <a href="/transparency/queue">Queue Status</a>
+            <a href="/transparency/results">Results</a>
+        </div>
+    </nav>
+    <div class="page-container">
+        <h1>📊 Election Transparency</h1>
+        <p>Real-time data about election progress and voter turnout.</p>
+        <div id="liveStats" class="stats-row">
+            <div class="stat-card" id="totalVoters">Loading...</div>
+        </div>
+        {% if schedule %}
+        <h2>Election Schedule</h2>
+        <div class="phase-grid">
+            {% for phase in schedule.phases %}
+            <div class="phase-card">
+                <h3>Phase {{ phase.phase }}</h3>
+                <p>📅 {{ phase.date }}</p>
+                <p>🕐 {{ phase.voting_hours.start }} – {{ phase.voting_hours.end }}</p>
+                <p>📋 {{ phase.constituencies | join(', ') }}</p>
+                <p>🏆 Results: {{ phase.result_date }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    <script>
+    async function loadStats() {
+        const res = await fetch('/transparency/api/live-stats');
+        const data = await res.json();
+        document.getElementById('liveStats').innerHTML = `
+            <div class="stat-card"><span class="stat-big">${data.turnout.total}</span><span>Registered Voters</span></div>
+            <div class="stat-card"><span class="stat-big">${data.turnout.voted}</span><span>Votes Cast</span></div>
+            <div class="stat-card"><span class="stat-big">${data.turnout.percentage}%</span><span>Turnout</span></div>
+        `;
+    }
+    loadStats();
+    setInterval(loadStats, 30000);
+    </script>
+</body>
+</html>

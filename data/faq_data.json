@@ -1,0 +1,32 @@
+[
+  {
+    "question": "How do I check if I am registered to vote?",
+    "answer": "You can check your voter registration status by entering your EPIC (Voter ID) number or name on this portal. Go to Verify Eligibility and enter your details.",
+    "category": "registration"
+  },
+  {
+    "question": "What documents do I need to bring to vote?",
+    "answer": "You need your EPIC (Voter ID Card). Alternatively, you can use Aadhaar Card, Passport, Driving License, PAN Card, or Employee ID with photo.",
+    "category": "voting"
+  },
+  {
+    "question": "What is the minimum age to vote?",
+    "answer": "You must be at least 18 years of age as on January 1st of the year of the electoral roll revision.",
+    "category": "eligibility"
+  },
+  {
+    "question": "How do I find my polling booth?",
+    "answer": "Enter your EPIC number in the Voter Dashboard and click Find My Booth. We will show you the exact location with directions.",
+    "category": "booth"
+  },
+  {
+    "question": "What are the voting timings?",
+    "answer": "Polling booths are open from 7:00 AM to 6:00 PM on election day. Make sure to arrive before 6:00 PM.",
+    "category": "voting"
+  },
+  {
+    "question": "Can I vote if I have moved to a new address?",
+    "answer": "You must vote at the polling booth listed on your current voter registration. If you have moved, you need to update your voter registration before the deadline.",
+    "category": "registration"
+  }
+]
